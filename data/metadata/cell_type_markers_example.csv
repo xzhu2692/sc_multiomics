@@ -1,0 +1,8 @@
+cell_type,gene
+T cell,CD3D
+T cell,CD3E
+B cell,MS4A1
+Macrophage,LYZ
+Epithelial,EPCAM
+Endothelial,PECAM1
+Fibroblast,COL1A1

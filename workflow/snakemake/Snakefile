@@ -1,0 +1,29 @@
+# Snakemake template for single-cell multi-omics pipeline
+# Edit config and rules according to your cluster environment.
+
+configfile: "configs/project_config.yaml"
+
+rule all:
+    input:
+        "results/report/pipeline_qc_summary.csv"
+
+rule fastq_qc:
+    input:
+        config["sample_sheet"]
+    output:
+        directory("results/01_fastq_qc")
+    shell:
+        "bash Bash/01_fastq_qc_multiqc.sh configs/project_config.yaml"
+
+rule collect_qc:
+    input:
+        config["sample_sheet"]
+    output:
+        "results/report/pipeline_qc_summary.csv"
+    shell:
+        """
+        python Python/01_collect_pipeline_qc.py \
+          --metadata {input} \
+          --results-dir results \
+          --output {output}
+        """

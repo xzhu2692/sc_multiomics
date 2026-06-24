@@ -1,0 +1,45 @@
+# Downstream analysis configuration.
+
+metadata:
+  sample_id_col: sample_id
+  subject_id_col: subject_id
+  group_col: group
+  batch_col: batch
+
+scrna:
+  min_features: 200
+  max_features: 7500
+  max_percent_mito: 20
+  resolution: 0.5
+  n_pcs: 30
+
+scatac:
+  min_fragments: 1000
+  min_tss_enrichment: 2
+  max_nucleosome_signal: 4
+  resolution: 0.5
+  n_lsi: 30
+
+spatial:
+  min_features: 200
+  max_percent_mito: 25
+  resolution: 0.6
+
+bulk_rnaseq:
+  fdr_threshold: 0.05
+  log2fc_threshold: 1.0
+
+chipseq:
+  min_peak_count: 10
+  fdr_threshold: 0.05
+
+wes:
+  min_depth: 10
+  min_qual: 30
+  max_missing_fraction: 0.5
+
+integration:
+  method: WNN
+  n_pcs_rna: 30
+  n_lsi_atac: 30
+  correlation_method: spearman

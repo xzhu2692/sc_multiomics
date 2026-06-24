@@ -1,0 +1,53 @@
+# Project configuration for single-cell multi-omics pipeline.
+
+project_name: single_cell_multiomics_project
+sample_sheet: data/metadata/multiomics_sample_sheet.csv
+results_dir: results
+threads: 16
+
+reference:
+  genome_fasta: data/reference/genome.fa
+  genome_gtf: data/reference/genes.gtf
+  star_index: data/reference/star_index
+  bowtie2_index: data/reference/bowtie2/genome
+  bwa_index_prefix: data/reference/bwa/genome
+  chrom_sizes: data/reference/chrom.sizes
+  blacklist_bed: data/reference/blacklist.bed
+  cellranger_gex_ref: data/reference/refdata-gex-GRCh38
+  cellranger_atac_ref: data/reference/refdata-cellranger-arc-GRCh38
+  spaceranger_ref: data/reference/refdata-gex-GRCh38
+
+fastq:
+  r1_suffix: _R1_001.fastq.gz
+  r2_suffix: _R2_001.fastq.gz
+
+cellranger:
+  executable: cellranger
+  localcores: 16
+  localmem: 64
+
+cellranger_arc:
+  executable: cellranger-arc
+  localcores: 16
+  localmem: 64
+
+spaceranger:
+  executable: spaceranger
+  localcores: 16
+  localmem: 64
+
+bulk_rnaseq:
+  strandedness: 0
+  star_extra: "--outSAMtype BAM SortedByCoordinate"
+
+chipseq:
+  aligner: bowtie2
+  macs2_genome_size: hs
+  peak_type: narrow
+  qvalue: 0.01
+
+wes:
+  paired_end: true
+  known_sites_vcf: data/reference/known_sites.vcf.gz
+  intervals_bed: data/reference/exome_targets.bed
+  ploidy: 2

@@ -1,0 +1,16 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+seaborn
+pyyaml
+joblib
+pysam
+cyvcf2
+tqdm
+networkx
+statsmodels
+openpyxl
+anndata
+scanpy
